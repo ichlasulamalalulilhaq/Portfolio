@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { Instance, Instances, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import data from "@/data/jaringan.json";
 import { asset } from "@/lib/asset";
@@ -56,12 +56,13 @@ export function Laptop() {
   return (
     <group>
       <Kotak u={[2.7, 0.11, 1.8]} p={[0, 0.055, 0]} w="#dfe6ea" bulat={0.05} kasar={0.35} logam={0.35} />
-      {tombol.map((p, i) => (
-        <mesh key={i} position={p}>
-          <boxGeometry args={[0.145, 0.022, 0.135]} />
-          <meshStandardMaterial color={i === 38 ? W.pos : W.tinta} roughness={0.7} />
-        </mesh>
-      ))}
+      <Instances limit={70} receiveShadow>
+        <boxGeometry args={[0.145, 0.022, 0.135]} />
+        <meshStandardMaterial roughness={0.7} />
+        {tombol.map((p, i) => (
+          <Instance key={i} position={p} color={i === 38 ? W.pos : W.tinta} />
+        ))}
+      </Instances>
       <Kotak u={[0.9, 0.012, 0.42]} p={[0, 0.113, 0.6]} w="#c9d3d9" kasar={0.4} />
       <group position={[0, 0.1, -0.88]} rotation={[-0.24, 0, 0]}>
         <Kotak u={[2.7, 1.76, 0.07]} p={[0, 0.88, 0]} w="#dfe6ea" bulat={0.035} kasar={0.35} logam={0.35} />

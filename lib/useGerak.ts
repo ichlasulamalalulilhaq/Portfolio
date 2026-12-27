@@ -19,15 +19,19 @@ export function useKurangiGerak(): boolean {
 
 const langgananGulir = (ubah: () => void) => {
   window.addEventListener("scroll", ubah, { passive: true });
-  return () => window.removeEventListener("scroll", ubah);
+  window.addEventListener("resize", ubah);
+  return () => {
+    window.removeEventListener("scroll", ubah);
+    window.removeEventListener("resize", ubah);
+  };
 };
 
-/** true selama layar pertama masih terlihat. */
-export function useLayarPertama(): boolean {
+/** Layar keberapa yang sedang dilihat, dihitung dari atas halaman (0, 1, 2, ...). */
+export function useLayarKe(): number {
   return useSyncExternalStore(
     langgananGulir,
-    () => window.scrollY < window.innerHeight * 0.95,
-    () => true,
+    () => Math.round(window.scrollY / window.innerHeight),
+    () => 0,
   );
 }
 

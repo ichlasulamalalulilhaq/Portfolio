@@ -24,6 +24,8 @@ export interface Project {
   featured: boolean;
   /** Gambar 3D proyek di /public/images/proyek */
   gambar?: string;
+  /** Dikerjakan bersama tim. */
+  tim?: boolean;
   /** Tampilkan di situs. Ubah ke true bila proyek siap ditampilkan. */
   tampil: boolean;
 }
@@ -31,6 +33,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "paper",
+    tim: true,
     title: "Paper AI Paling Berpengaruh Lintas Bidang",
     description:
       "Analisis jaringan sitasi 236.045 paper dari 100 jurnal AI (2016–2026) untuk mengukur pengaruhnya di luar bidang AI, lengkap dengan dashboard interaktif.",
@@ -43,6 +46,7 @@ export const projects: Project[] = [
   },
   {
     id: "spk",
+    tim: true,
     title: "SPK Prioritisasi Kredit Mikro",
     description:
       "Prototipe sistem pendukung keputusan yang menggabungkan prediksi gagal bayar, AHP, dan TOPSIS untuk memeringkat pemohon kredit koperasi.",
@@ -54,6 +58,7 @@ export const projects: Project[] = [
   },
   {
     id: "tomat",
+    tim: true,
     title: "Deteksi Penyakit Tomat",
     description:
       "Deteksi lima jenis gangguan pada tanaman tomat dari citra digital menggunakan YOLOv8, dengan mAP50 sebesar 0,79.",
@@ -64,21 +69,55 @@ export const projects: Project[] = [
     tampil: true,
   },
   {
-    id: "nlp",
-    title: "Website Materi NLP",
+    id: "unscoot",
+    title: "UnScoot",
     description:
-      "Website materi mata kuliah Natural Language Processing: konsep dasar, komputasi linguistik, dan tantangan pemrosesan bahasa.",
-    tech: ["React", "Vite", "React Router"],
-    githubUrl: "https://github.com/ichlasulamalalulilhaq/Natural-Language-Processing",
+      "Aplikasi antar jemput, pesan makanan, dan kirim barang untuk mahasiswa UNS di Solo. Posisi driver, status pesanan, dan chat diperbarui secara langsung.",
+    tech: ["React Native", "Expo", "TypeScript", "Supabase"],
+    githubUrl: "https://github.com/UnScoot/UnScoot",
+    tim: true,
+    featured: true,
+    gambar: "/images/proyek/unscoot.webp",
+    tampil: true,
+  },
+  {
+    id: "fitbot",
+    title: "FitBotAI",
+    description:
+      "Asisten gym untuk pemula yang menjawab pertanyaan soal latihan dan pola makan. Jawabannya diambil dari dokumen dengan teknik RAG.",
+    tech: ["Python", "FastAPI", "LlamaIndex", "Llama 3.1"],
+    githubUrl: "https://github.com/FitBotAI/Chatbot",
+    tim: true,
     featured: false,
-    gambar: "/images/proyek/nlp.webp",
+    gambar: "/images/proyek/fitbot.webp",
+    tampil: true,
+  },
+  {
+    // Tautan kode sengaja belum dipasang: ganti dulu AccountKey Azure di repo WeatherPrediction.
+    id: "cuaca",
+    title: "Prediksi Cuaca Jakarta",
+    description:
+      "Memprediksi kondisi cuaca harian Jakarta dari data 2020 sampai 2024. XGBoost menjadi model terbaik dengan akurasi validasi 92,3%.",
+    tech: ["Python", "XGBoost", "Scikit-learn", "Microsoft Azure"],
+    featured: false,
+    gambar: "/images/proyek/cuaca.webp",
+    tampil: true,
+  },
+  {
+    // Tautan kode sengaja belum dipasang: ganti dulu kunci service_role Supabase di repo Face-Recognition-Bastyasaka.
+    id: "absensi",
+    title: "Absensi Wajah Bastyasaka",
+    description: "Aplikasi web absensi siswa yang mengenali wajah lewat kamera, lengkap dengan dashboard dan riwayat kehadiran.",
+    tech: ["React", "Vite", "face-api.js", "Supabase"],
+    featured: false,
+    gambar: "/images/proyek/absensi.webp",
     tampil: true,
   },
   {
     id: "portfolio",
     title: "Website Portfolio",
     description:
-      "Situs yang sedang Anda buka. Navigasinya berupa meja kerja 3D yang dibuat dengan Three.js.",
+      "Situs yang sedang Anda buka. Navigasinya berupa ruang kerja 3D yang dibuat dengan Three.js.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
     liveUrl: "https://ichlasulamalalulilhaq.github.io/Portfolio/",
     githubUrl: "https://github.com/ichlasulamalalulilhaq/Portfolio",

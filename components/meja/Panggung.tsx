@@ -1,48 +1,45 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { asset } from "@/lib/asset";
-import { useKurangiGerak, useLayarPertama, useWebGL } from "@/lib/useGerak";
+import { useKurangiGerak, useLayarKe, useWebGL } from "@/lib/useGerak";
 
 const Dunia = dynamic(() => import("./Dunia"), { ssr: false });
 const kosong = () => () => {};
 
-const GAMBAR: Record<string, string> = { "/about": "tentang", "/projects": "proyek", "/gallery": "galeri", "/contact": "kontak" };
+const HENTI: Record<string, number> = { "/projects": 2, "/about": 3, "/gallery": 4, "/contact": 5 };
+const JUMLAH = 6;
 
-/** Meja 3D di belakang bagian atas setiap halaman. Tetap hidup saat berpindah halaman. */
+/**
+ * Ruangan 3D di belakang semua halaman. Tetap hidup saat berpindah halaman.
+ * Gambar diam tampil lebih dulu selagi 3D dimuat, dan dipakai terus bila browser tidak mendukung WebGL.
+ */
 export default function Panggung() {
   const jalur = usePathname().replace(/\/$/, "") || "/";
   const router = useRouter();
   const klien = useSyncExternalStore(kosong, () => true, () => false);
   const webgl = useWebGL();
   const diam = useKurangiGerak();
-  const terlihat = useLayarPertama();
-  const depan = !(jalur in GAMBAR);
+  const layar = useLayarKe();
+  const [siap, setSiap] = useState(false);
+  const depan = !(jalur in HENTI);
+  const n = depan ? Math.min(layar, JUMLAH - 1) : HENTI[jalur];
+  const perluGambar = !webgl || !siap;
 
   return (
-    <div className="absolute inset-x-0 top-0 h-svh min-h-[640px] overflow-hidden bg-langit">
-      {klien && webgl && <Dunia jalur={jalur} pergi={(ke) => router.push(ke)} aktif={terlihat} diam={diam} />}
-      {/* Menjaga judul halaman tetap terbaca di atas benda 3D */}
-      <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-700 bg-[linear-gradient(to_bottom,#c6e6ef_24%,transparent_36%)] lg:bg-[linear-gradient(to_right,#c6e6ef_37%,transparent_50%)] ${depan ? "opacity-0" : "opacity-100"}`}
-      />
-      {klien && !webgl && (
-        <Image
-          key={jalur}
-          src={asset(`/images/meja/${GAMBAR[jalur] ?? "beranda"}.webp`)}
-          alt=""
-          width={1200}
-          height={1000}
-          className={
-            depan
-              ? "absolute right-1/2 translate-x-1/2 bottom-0 w-[130%] max-w-none lg:right-0 lg:translate-x-0 lg:bottom-[4%] lg:w-[62%] object-contain"
-              : "absolute right-1/2 translate-x-1/2 top-[25%] h-[30%] lg:right-[6%] lg:translate-x-0 lg:top-[7%] lg:h-[52%] w-auto object-contain"
-          }
-        />
-      )}
+    <div className="fixed inset-x-0 bottom-0 top-[68px] overflow-hidden bg-langit">
+      {perluGambar &&
+        Array.from({ length: JUMLAH }, (_, i) => i)
+          .filter((i) => i === n || (klien && !webgl && depan && Math.abs(i - n) === 1))
+          .map((i) => (
+            <picture key={i} className={`absolute inset-0 transition-opacity duration-500 ${i === n ? "opacity-100" : "opacity-0"}`}>
+              <source media="(max-width: 899px)" srcSet={asset(`/images/ruang/tegak-${i}.webp`)} />
+              <img src={asset(`/images/ruang/lebar-${i}.webp`)} alt="" className={`w-full object-cover ${depan ? "h-full" : "h-[calc(62svh-68px)]"}`} />
+            </picture>
+          ))}
+      {klien && webgl && <Dunia jalur={jalur} pergi={(ke) => router.push(ke)} aktif={depan ? layar <= JUMLAH : layar < 1} diam={diam} siap={siap} lapor={() => setSiap(true)} />}
     </div>
   );
 }

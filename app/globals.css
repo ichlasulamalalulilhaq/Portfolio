@@ -71,34 +71,47 @@ body {
   color: var(--color-pos);
 }
 
-/* Nama benda di atas meja 3D */
+/* Nama benda yang sedang ditunjuk */
 .label-benda {
   display: block;
   white-space: nowrap;
-  padding: 5px 11px;
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--color-tinta);
-  font: 650 14px/1.3 var(--font-sans);
-  transition: background-color 0.15s, color 0.15s;
-}
-.label-sorot {
+  padding: 7px 13px;
+  border-radius: 7px;
   background: var(--color-tinta);
   color: #ffffff;
+  font: 650 15px/1.3 var(--font-sans);
 }
 
-/* Lembar isi naik saat halaman dibuka dari meja */
+/* Panel teks di depan ruangan 3D */
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 34px rgb(18 52 77 / 0.14);
+  pointer-events: auto;
+}
+
+/* Lembar isi naik saat halaman dibuka dari ruangan */
 .lembar {
-  animation: naik 0.75s cubic-bezier(0.2, 0.75, 0.2, 1);
+  animation: naik 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 @keyframes naik {
   from {
-    transform: translateY(38vh);
+    transform: translateY(44vh);
+  }
+}
+
+.turun {
+  animation: turun 1.8s ease-in-out 3;
+}
+@keyframes turun {
+  50% {
+    transform: translateY(6px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lembar {
+  .lembar,
+  .turun {
     animation: none;
   }
 }

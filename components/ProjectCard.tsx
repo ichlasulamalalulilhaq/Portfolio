@@ -7,14 +7,16 @@ export default function ProjectCard({ project: p, lebar = false }: { project: Pr
   return (
     <article id={p.id} className={`scroll-mt-24 ${lebar ? "lg:col-span-2 lg:grid lg:grid-cols-[1.55fr_1fr] lg:gap-12 lg:items-center" : ""}`}>
       {p.gambar && (
-        <a href={p.liveUrl ?? p.githubUrl} {...luar} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-xl bg-langit">
+        <div className="overflow-hidden rounded-xl bg-langit">
           <Image src={asset(p.gambar)} alt="" width={1200} height={750} className="w-full h-auto" />
-        </a>
+        </div>
       )}
       <div className={lebar ? "mt-6 lg:mt-0" : "mt-6"}>
         <h2 className={`font-bold tracking-tight leading-tight ${lebar ? "text-3xl lg:text-4xl" : "text-2xl"}`}>{p.title}</h2>
         <p className="mt-3 text-abu leading-relaxed max-w-[60ch]">{p.description}</p>
         <p className="mt-3 text-[15px] font-medium">{p.tech.join(", ")}</p>
+        {p.tim && <p className="mt-1 text-[15px] text-abu">Dikerjakan bersama tim</p>}
+        {(p.liveUrl || p.githubUrl) && (
         <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
           {p.liveUrl && (
             <a href={p.liveUrl} {...luar} className="tautan">
@@ -27,6 +29,7 @@ export default function ProjectCard({ project: p, lebar = false }: { project: Pr
             </a>
           )}
         </p>
+        )}
       </div>
     </article>
   );

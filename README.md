@@ -18,18 +18,16 @@ Website pribadi berisi profil, proyek, dan dokumentasi kegiatan.
 
 ## Cara kerjanya
 
-Halaman depan adalah meja kerja 3D. Setiap benda membuka satu halaman, dan kamera terbang ke benda itu saat halamannya dibuka.
+Halaman depan adalah satu ruang kerja 3D. Kamera berjalan menyusuri ruangan saat halaman digulir, dan setiap benda bisa dipencet untuk membuka halamannya.
 
 | Benda | Membuka |
 |---|---|
-| Laptop | Proyek |
+| Laptop dan rak | Proyek |
 | Bingkai foto | Tentang |
-| Kamera | Galeri |
+| Kamera dan papan foto | Galeri |
 | Kotak pos | Kontak |
-| Tanaman tomat | Proyek deteksi penyakit tomat |
-| Buku dan koin | Proyek SPK kredit mikro |
 
-Semua benda dimodelkan langsung dengan kode Three.js, tanpa file model dari luar. Browser yang tidak mendukung WebGL mendapat gambar diam.
+Rak berisi satu benda untuk tiap proyek. Jam dinding menunjukkan waktu Indonesia bagian barat. Semua benda dimodelkan dengan kode Three.js, tanpa file model dari luar. Browser tanpa WebGL mendapat gambar diam.
 
 ## Menjalankan
 

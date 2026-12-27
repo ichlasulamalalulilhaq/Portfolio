@@ -85,9 +85,9 @@ export const profile = {
   timeline: [
     {
       year: "2026",
-      title: "Hibah MBKM dan pendalaman AI",
+      title: "Program MBKM dan pendalaman AI",
       description:
-        "Mengikuti program Hibah MBKM, termasuk magang dan pengabdian masyarakat di Kantor Pos Besar Yogyakarta. Memperdalam Next.js, deep learning, dan NLP.",
+        "Mengikuti program MBKM, termasuk magang dan pengabdian masyarakat di Kantor Pos Besar Yogyakarta. Memperdalam Next.js, deep learning, dan NLP.",
     },
     {
       year: "2025",

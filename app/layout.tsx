@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.fullName}`,
   },
   description: profile.tagline,
-  openGraph: { images: ["/Portfolio/images/meja/bagikan.jpg"], locale: "id_ID", type: "website" },
+  openGraph: { images: ["/Portfolio/images/ruang/bagikan.jpg"], locale: "id_ID", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="relative min-h-svh flex flex-col">
         <Panggung />
         <Navbar />
-        <main className="flex-1 pointer-events-none">{children}</main>
+        <main className="relative flex-1 pointer-events-none">{children}</main>
         <Footer />
       </body>
     </html>

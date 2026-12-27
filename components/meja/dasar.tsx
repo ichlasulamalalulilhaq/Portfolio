@@ -56,7 +56,7 @@ export function Batang({ a, b, tebal, w }: { a: V3; b: V3; tebal: number; w: str
 }
 
 /** Membuat tekstur dari gambar kanvas 2D. */
-export function useLukisan(lebar: number, tinggi: number, lukis: (c: CanvasRenderingContext2D) => void) {
+export function useLukisan(lebar: number, tinggi: number, lukis: (c: CanvasRenderingContext2D) => void, ulang?: [number, number]) {
   return useMemo(() => {
     const k = document.createElement("canvas");
     k.width = lebar;
@@ -65,6 +65,10 @@ export function useLukisan(lebar: number, tinggi: number, lukis: (c: CanvasRende
     const t = new THREE.CanvasTexture(k);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
+    if (ulang) {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(...ulang);
+    }
     return t;
     // Lukisan bersifat tetap, cukup dibuat sekali.
     // eslint-disable-next-line react-hooks/exhaustive-deps

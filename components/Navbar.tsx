@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const TAUTAN = [
   { href: "/projects", nama: "Proyek" },
@@ -13,20 +13,12 @@ const TAUTAN = [
 
 export default function Navbar() {
   const jalur = usePathname().replace(/\/$/, "") || "/";
-  const [gulir, setGulir] = useState(false);
   const [bukaDi, setBukaDi] = useState<string | null>(null);
   // Menu tertutup sendiri begitu halaman berganti.
   const buka = bukaDi === jalur;
 
-  useEffect(() => {
-    const f = () => setGulir(window.scrollY > 24);
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
-  }, []);
-
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${gulir || buka || jalur !== "/" ? "bg-white border-b border-garis" : "border-b border-transparent"}`}>
+    <header className="fixed inset-x-0 top-0 z-50 bg-white">
       <nav aria-label="Utama" className="mx-auto max-w-[1240px] px-5 sm:px-8 h-[68px] flex items-center justify-between">
         <Link href="/" className="font-bold text-lg tracking-tight">
           Ichlasul Amal

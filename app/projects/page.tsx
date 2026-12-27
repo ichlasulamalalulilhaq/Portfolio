@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Proyek", description: "Proyek sains 
 
 export default function ProjectsPage() {
   return (
-    <Lembar judul="Proyek" teks="Penelitian, model machine learning, dan aplikasi web yang saya kerjakan.">
+    <Lembar judul="Proyek" teks="Penelitian, model machine learning, dan aplikasi yang saya kerjakan sendiri maupun bersama tim.">
       <div className="grid lg:grid-cols-2 gap-x-12 gap-y-16 lg:gap-y-20">
         {projects
           .filter((p) => p.tampil)
