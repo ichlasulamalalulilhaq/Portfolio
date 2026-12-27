@@ -22,13 +22,15 @@ export interface Project {
   githubUrl?: string;
   /** Whether to feature on homepage */
   featured: boolean;
-  /** Emoji icon for the project card */
-  icon: string;
+  /** Gambar 3D proyek di /public/images/proyek */
+  gambar?: string;
+  /** Tampilkan di situs. Ubah ke true bila proyek siap ditampilkan. */
+  tampil: boolean;
 }
 
 export const projects: Project[] = [
   {
-    id: "ai-citation-network",
+    id: "paper",
     title: "Paper AI Paling Berpengaruh Lintas Bidang",
     description:
       "Analisis jaringan sitasi 236.045 paper dari 100 jurnal AI (2016–2026) untuk mengukur pengaruhnya di luar bidang AI, lengkap dengan dashboard interaktif.",
@@ -36,48 +38,53 @@ export const projects: Project[] = [
     liveUrl: "https://dashboard-medsos-paper.streamlit.app/",
     githubUrl: "https://github.com/ichlasulamalalulilhaq/paper-artificial-intelligence-paling-berpengaruh-lintas-bidang-akademik",
     featured: true,
-    icon: "🕸️",
+    gambar: "/images/proyek/paper.webp",
+    tampil: true,
   },
   {
-    id: "spk-kredit-mikro",
+    id: "spk",
     title: "SPK Prioritisasi Kredit Mikro",
     description:
       "Prototipe sistem pendukung keputusan yang menggabungkan prediksi gagal bayar, AHP, dan TOPSIS untuk memeringkat pemohon kredit koperasi.",
     tech: ["Python", "Scikit-learn", "AHP", "TOPSIS", "Streamlit"],
     githubUrl: "https://github.com/ichlasulamalalulilhaq/SPK",
     featured: true,
-    icon: "⚖️",
+    gambar: "/images/proyek/spk.webp",
+    tampil: true,
   },
   {
-    id: "tomato-disease-detection",
+    id: "tomat",
     title: "Deteksi Penyakit Tomat",
     description:
       "Deteksi lima jenis gangguan pada tanaman tomat dari citra digital menggunakan YOLOv8, dengan mAP50 sebesar 0,79.",
     tech: ["Python", "PyTorch", "YOLOv8"],
     githubUrl: "https://github.com/ichlasulamalalulilhaq/tomato-disease-detection-yolov8",
     featured: true,
-    icon: "🍅",
+    gambar: "/images/proyek/tomat.webp",
+    tampil: true,
   },
   {
-    id: "nlp-website",
+    id: "nlp",
     title: "Website Materi NLP",
     description:
       "Website materi mata kuliah Natural Language Processing: konsep dasar, komputasi linguistik, dan tantangan pemrosesan bahasa.",
     tech: ["React", "Vite", "React Router"],
     githubUrl: "https://github.com/ichlasulamalalulilhaq/Natural-Language-Processing",
     featured: false,
-    icon: "💬",
+    gambar: "/images/proyek/nlp.webp",
+    tampil: true,
   },
   {
-    id: "personal-website",
-    title: "Personal Website",
+    id: "portfolio",
+    title: "Website Portfolio",
     description:
-      "Website portfolio pribadi dengan dark theme, animasi halus, dan desain glassmorphism.",
+      "Situs yang sedang Anda buka. Navigasinya berupa meja kerja 3D yang dibuat dengan Three.js.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
     liveUrl: "https://ichlasulamalalulilhaq.github.io/Portfolio/",
     githubUrl: "https://github.com/ichlasulamalalulilhaq/Portfolio",
     featured: false,
-    icon: "🌐",
+    gambar: "/images/proyek/portfolio.webp",
+    tampil: true,
   },
   {
     id: "dashboard-monitoring",
@@ -86,7 +93,7 @@ export const projects: Project[] = [
       "Sistem dashboard real-time untuk monitoring operasional dengan visualisasi data interaktif dan notifikasi otomatis.",
     tech: ["Next.js", "TypeScript", "Chart.js", "Supabase"],
     featured: false,
-    icon: "📊",
+    tampil: false,
   },
   {
     id: "data-analysis",
@@ -95,7 +102,7 @@ export const projects: Project[] = [
       "Pipeline analisis data untuk customer segmentation menggunakan clustering algorithms dan visualisasi interaktif.",
     tech: ["Python", "Pandas", "Scikit-learn", "Matplotlib"],
     featured: false,
-    icon: "🔬",
+    tampil: false,
   },
   {
     id: "mobile-app",
@@ -104,7 +111,7 @@ export const projects: Project[] = [
       "Aplikasi mobile untuk manajemen pengiriman dengan fitur tracking real-time dan notifikasi push.",
     tech: ["Flutter", "Dart", "Firebase", "Go"],
     featured: false,
-    icon: "📱",
+    tampil: false,
   },
   {
     id: "ml-fraud-detection",
@@ -113,7 +120,7 @@ export const projects: Project[] = [
       "Sistem deteksi fraud menggunakan machine learning dengan federated learning untuk menjaga privasi data.",
     tech: ["Python", "PyTorch", "R-GCN", "NetworkX"],
     featured: false,
-    icon: "🛡️",
+    tampil: false,
   },
   {
     id: "automation-scripts",
@@ -122,6 +129,6 @@ export const projects: Project[] = [
       "Kumpulan script automasi untuk mempermudah workflow development dan deployment.",
     tech: ["Python", "Bash", "Docker", "GitHub Actions"],
     featured: false,
-    icon: "⚙️",
+    tampil: false,
   },
 ];

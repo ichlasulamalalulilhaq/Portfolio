@@ -15,16 +15,16 @@ export const profile = {
   fullName: "Ichlasul Amal Al Ulil Haq",
 
   /** Your title/role */
-  title: "Data Science Undergraduate",
+  title: "Mahasiswa Sains Data, Universitas Sebelas Maret",
 
   /** A short, catchy description */
-  tagline: "Data Science Student. Passionate about machine learning, engineering, and building things that matter.",
+  tagline: "Saya mengolah data menjadi model machine learning, lalu membuatnya mudah dipakai lewat aplikasi web.",
 
   /** Longer bio for the About page */
   bio: [
-    "Hi, I'm Ichlasul Amal Al Ulil Haq. I'm currently pursuing a degree in Data Science at Universitas Sebelas Maret. My core interests lie at the intersection of artificial intelligence and practical software engineering.",
-    "Lately, I've been focused on bridging the gap between data models and user interfaces, actively developing my skills in Full-Stack Development, Machine Learning, and NLP.",
-    "Outside of academics, I spend my time contributing to open-source projects, experimenting with new web frameworks, and refining my problem-solving skills."
+    "Saya Ichlasul Amal Al Ulil Haq, mahasiswa Sains Data di Universitas Sebelas Maret. Minat utama saya ada di pertemuan antara kecerdasan buatan dan rekayasa perangkat lunak.",
+    "Belakangan ini saya fokus menjembatani model data dengan antarmuka yang dipakai orang, sambil memperdalam pengembangan full-stack, machine learning, dan NLP.",
+    "Di luar kuliah, saya berkontribusi ke proyek open source, mencoba framework web baru, dan melatih kemampuan memecahkan masalah.",
   ],
 
   /** Profile image path (put your photo in /public/images/) */
@@ -41,26 +41,26 @@ export const profile = {
   /** Skills grouped by category */
   skills: [
     {
-      category: "Data Science",
+      category: "Sains data",
       items: [
         "Python",
         "Pandas",
         "Scikit-learn",
-        "Data Analysis",
-        "Data Visualization",
+        "Analisis data",
+        "Visualisasi data",
       ],
     },
     {
-      category: "Artificial Intelligence",
+      category: "Kecerdasan buatan",
       items: [
         "Machine Learning",
         "Deep Learning",
         "Natural Language Processing",
-        "Model Development",
+        "Pengembangan model",
       ],
     },
     {
-      category: "Full-Stack Development",
+      category: "Pengembangan web",
       items: [
         "React",
         "Next.js",
@@ -70,7 +70,7 @@ export const profile = {
       ],
     },
     {
-      category: "Cloud & Tools",
+      category: "Cloud dan alat",
       items: [
         "Microsoft Azure",
         "Git",
@@ -84,40 +84,32 @@ export const profile = {
   /** Education / experience timeline */
   timeline: [
     {
-      year: "2023 — Present",
-      title: "Data Science Undergraduate",
+      year: "2026",
+      title: "Hibah MBKM dan pendalaman AI",
       description:
-        "Pursuing a Bachelor's degree in Data Science at Universitas Sebelas Maret, with a strong interest in Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Data Engineering, and Full-Stack Development.",
-    },
-    {
-      year: "2023",
-      title: "Programming Foundations",
-      description:
-        "Began my programming journey by learning C and R, developing a solid foundation in algorithms, problem-solving, and data analysis.",
-    },
-    {
-      year: "2024",
-      title: "Expanding Software Development Skills",
-      description:
-        "Enhanced programming expertise through C++, Java, Python, and SQL, gaining experience in software development, database management, and data processing.",
-    },
-    {
-      year: "2024 — 2025",
-      title: "Leadership and Organizational Experience",
-      description:
-        "Actively participated in student organizations, including KOPMA and KRNH-46, strengthening leadership, communication, teamwork, and project management skills.",
+        "Mengikuti program Hibah MBKM, termasuk magang dan pengabdian masyarakat di Kantor Pos Besar Yogyakarta. Memperdalam Next.js, deep learning, dan NLP.",
     },
     {
       year: "2025",
-      title: "Web, Mobile, Cloud, and AI Development",
+      title: "Web, mobile, cloud, dan AI",
       description:
-        "Explored modern web and mobile application development using Node.js, React, Expo, and Flutter. Additionally, studied Microsoft Azure, Machine Learning, and Artificial Intelligence to broaden technical expertise.",
+        "Mempelajari pengembangan web dan mobile dengan Node.js, React, Expo, dan Flutter, serta Microsoft Azure, machine learning, dan kecerdasan buatan.",
     },
     {
-      year: "2026",
-      title: "MBKM Program and Advanced AI Studies",
+      year: "2024 sampai 2025",
+      title: "Organisasi mahasiswa",
       description:
-        "Participated in the MBKM Grant Program, including an internship and community service project at Yogyakarta Central Post Office. Further expanded knowledge in Next.js, Deep Learning, and Natural Language Processing (NLP).",
+        "Aktif di KOPMA dan KRNH-46, melatih kepemimpinan, komunikasi, kerja tim, dan pengelolaan proyek.",
+    },
+    {
+      year: "2024",
+      title: "Pengembangan perangkat lunak",
+      description: "Mendalami C++, Java, Python, dan SQL untuk pengembangan perangkat lunak, basis data, dan pengolahan data.",
+    },
+    {
+      year: "2023",
+      title: "Mulai kuliah Sains Data",
+      description: "Masuk Universitas Sebelas Maret dan mulai belajar pemrograman dengan C dan R: algoritma, pemecahan masalah, dan analisis data.",
     },
   ],
 } as const;

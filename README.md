@@ -16,15 +16,20 @@ Website pribadi berisi profil, proyek, dan dokumentasi kegiatan.
 
 </div>
 
-## Halaman
+## Cara kerjanya
 
-| Halaman | Isi |
+Halaman depan adalah meja kerja 3D. Setiap benda membuka satu halaman, dan kamera terbang ke benda itu saat halamannya dibuka.
+
+| Benda | Membuka |
 |---|---|
-| Home | Perkenalan singkat, tautan sosial, dan jaringan 3D interaktif |
-| About | Biografi, keahlian, dan linimasa |
-| Projects | Daftar proyek dengan tautan demo dan kode |
-| Gallery | Dokumentasi Hibah MBKM di Kantor Pos Besar Yogyakarta |
-| Contact | Informasi kontak |
+| Laptop | Proyek |
+| Bingkai foto | Tentang |
+| Kamera | Galeri |
+| Kotak pos | Kontak |
+| Tanaman tomat | Proyek deteksi penyakit tomat |
+| Buku dan koin | Proyek SPK kredit mikro |
+
+Semua benda dimodelkan langsung dengan kode Three.js, tanpa file model dari luar. Browser yang tidak mendukung WebGL mendapat gambar diam.
 
 ## Menjalankan
 
@@ -43,20 +48,10 @@ Buka `http://localhost:3000`.
 
 | Yang diubah | File |
 |---|---|
-| Nama, bio, keahlian, linimasa, kontak | `data/profile.ts` |
-| Daftar proyek | `data/projects.ts` |
-| Data jaringan 3D | `data/jaringan.json` |
+| Nama, bio, keahlian, perjalanan, kontak | `data/profile.ts` |
+| Daftar proyek (`tampil: true` untuk memunculkan) | `data/projects.ts` |
 | Foto galeri | `data/gallery.ts` dan `public/images/gallery/` |
-
-## Struktur
-
-```
-├── app/           halaman (Next.js App Router)
-├── components/    komponen antarmuka dan animasi latar
-├── data/          isi situs
-├── lib/           fungsi bantu
-└── public/        gambar
-```
+| Benda dan kamera 3D | `components/meja/` |
 
 ## Deployment
 

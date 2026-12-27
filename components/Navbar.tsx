@@ -3,118 +3,65 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+const TAUTAN = [
+  { href: "/projects", nama: "Proyek" },
+  { href: "/about", nama: "Tentang" },
+  { href: "/gallery", nama: "Galeri" },
+  { href: "/contact", nama: "Kontak" },
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const jalur = usePathname().replace(/\/$/, "") || "/";
+  const [gulir, setGulir] = useState(false);
+  const [bukaDi, setBukaDi] = useState<string | null>(null);
+  // Menu tertutup sendiri begitu halaman berganti.
+  const buka = bukaDi === jalur;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const f = () => setGulir(window.scrollY > 24);
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  const firstName = profile.name.split(" ")[0];
-  const isHome = pathname === "/";
-
   return (
-    <header
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 w-[calc(100%-2rem)] max-w-5xl ${
-        scrolled
-          ? "bg-white/5 backdrop-blur-2xl shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-white/10"
-          : "bg-transparent border border-transparent"
-      } rounded-2xl`}
-    >
-      <nav className="px-5 h-[56px] flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className={`flex items-center gap-2.5 hover:opacity-80 transition-opacity text-white`}
-        >
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${gulir || buka || jalur !== "/" ? "bg-white border-b border-garis" : "border-b border-transparent"}`}>
+      <nav aria-label="Utama" className="mx-auto max-w-[1240px] px-5 sm:px-8 h-[68px] flex items-center justify-between">
+        <Link href="/" className="font-bold text-lg tracking-tight">
+          Ichlasul Amal
         </Link>
-
-        {/* Desktop Nav — pills */}
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-300 ${
-                  isActive
-                    ? "text-white bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]"
-                    : "text-white/70 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <div className="hidden md:flex items-center gap-9">
+          {TAUTAN.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              aria-current={jalur === t.href ? "page" : undefined}
+              className={`py-2 font-semibold text-[15px] border-b-2 ${jalur === t.href ? "border-pos" : "border-transparent hover:border-tinta"}`}
+            >
+              {t.nama}
+            </Link>
+          ))}
         </div>
-
-        {/* CTA button desktop */}
-        <Link
-          href="/contact"
-          className={`hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all duration-300 ${
-            scrolled
-              ? "bg-accent text-white hover:bg-accent-dark shadow-md shadow-accent/20"
-              : "bg-white text-black hover:bg-white/90"
-          }`}
-        >
-          Hire Me
-        </Link>
-
-        {/* Mobile hamburger */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className={`md:hidden relative w-9 h-9 flex items-center justify-center rounded-lg transition-all text-white hover:bg-white/10`}
-          aria-label="Toggle navigation menu"
-          id="mobile-menu-toggle"
+          type="button"
+          className="md:hidden h-11 px-3 -mr-3 font-semibold"
+          aria-expanded={buka}
+          aria-controls="menu-hp"
+          onClick={() => setBukaDi(buka ? null : jalur)}
         >
-          <div className="flex flex-col gap-[5px]">
-            <span className={`block w-[16px] h-[1.5px] bg-current rounded-full transition-all duration-300 origin-center ${mobileOpen ? "rotate-45 translate-y-[6.5px]" : ""}`} />
-            <span className={`block w-[16px] h-[1.5px] bg-current rounded-full transition-all duration-300 ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
-            <span className={`block w-[16px] h-[1.5px] bg-current rounded-full transition-all duration-300 origin-center ${mobileOpen ? "-rotate-45 -translate-y-[6.5px]" : ""}`} />
-          </div>
+          {buka ? "Tutup" : "Menu"}
         </button>
       </nav>
-
-      {/* Mobile menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-400 ${mobileOpen ? "max-h-60 opacity-100 pb-3" : "max-h-0 opacity-0"}`}>
-        <div className="px-3 flex flex-col gap-0.5 bg-black/90 backdrop-blur-2xl border-b border-white/10">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-accent bg-accent/10"
-                    : "text-text-secondary hover:text-white hover:bg-white/5"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+      {buka && (
+        <div id="menu-hp" className="md:hidden px-5 pb-5 flex flex-col">
+          {TAUTAN.map((t) => (
+            <Link key={t.href} href={t.href} aria-current={jalur === t.href ? "page" : undefined} className={`py-3 text-xl font-semibold border-t border-garis ${jalur === t.href ? "text-pos" : ""}`}>
+              {t.nama}
+            </Link>
+          ))}
         </div>
-      </div>
+      )}
     </header>
   );
 }
