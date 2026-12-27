@@ -30,3 +30,25 @@ export function useLayarPertama(): boolean {
     () => true,
   );
 }
+
+let adaWebGL: boolean | undefined;
+
+/** true bila browser ini mampu menampilkan 3D (WebGL). */
+export function useWebGL(): boolean {
+  return useSyncExternalStore(
+    () => () => {},
+    () => {
+      if (adaWebGL === undefined) {
+        try {
+          const gl = document.createElement("canvas").getContext("webgl2");
+          adaWebGL = gl !== null;
+          gl?.getExtension("WEBGL_lose_context")?.loseContext();
+        } catch {
+          adaWebGL = false;
+        }
+      }
+      return adaWebGL;
+    },
+    () => true,
+  );
+}

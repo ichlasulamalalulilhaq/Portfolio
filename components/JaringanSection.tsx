@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import { asset } from "@/lib/asset";
+import { useWebGL } from "@/lib/useGerak";
 import data from "@/data/jaringan.json";
 
 const Kanvas = dynamic(() => import("./JaringanKanvas"), { ssr: false });
@@ -13,6 +16,7 @@ const WARNA = ["#8b7dff", "#3fd0c0", "#ffb454"];
 export default function JaringanSection() {
   const wadah = useRef<HTMLDivElement>(null);
   const [terlihat, setTerlihat] = useState(false);
+  const webgl = useWebGL();
   const [dimuat, setDimuat] = useState(false);
 
   useEffect(() => {
@@ -49,13 +53,26 @@ export default function JaringanSection() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-white/60 mb-7">Geser untuk memutar. Sentuh satu bola untuk melihat namanya.</p>
+          <p className="text-sm text-white/60 mb-7">
+            {webgl
+              ? "Geser untuk memutar. Sentuh satu bola untuk melihat namanya."
+              : "Browser ini tidak mendukung tampilan 3D, jadi yang terlihat adalah gambar diamnya."}
+          </p>
           <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex">
             Baca penelitiannya
           </a>
         </div>
         <div ref={wadah} className="kanvas-3d relative h-[440px] sm:h-[560px] lg:h-[720px] -mx-6 lg:mx-0 cursor-grab active:cursor-grabbing">
-          {dimuat && <Kanvas aktif={terlihat} />}
+          {webgl ? (
+            dimuat && <Kanvas aktif={terlihat} />
+          ) : (
+            <Image
+              src={asset("/images/jaringan-3d.webp")}
+              alt="Jaringan 257 subbidang ilmu yang mengutip paper AI"
+              fill
+              className="object-contain"
+            />
+          )}
         </div>
       </div>
     </section>
