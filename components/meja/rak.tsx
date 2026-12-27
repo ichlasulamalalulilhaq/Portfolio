@@ -333,7 +333,7 @@ export function Kucing({ diam }: { diam: boolean }) {
     >
       <mesh position={[0, 0.2, 0]} scale={[1, 0.24, 1]} castShadow receiveShadow>
         <sphereGeometry args={[1.12, 48, 28]} />
-        <meshStandardMaterial color="#8fb4f3" roughness={0.95} />
+        <meshStandardMaterial color={W.bantal} roughness={0.95} />
       </mesh>
       <group ref={badan} position={[0, 0.42, 0]}>
         <mesh position={[0, 0.34, 0]} scale={[0.82, 0.44, 0.56]} castShadow receiveShadow>

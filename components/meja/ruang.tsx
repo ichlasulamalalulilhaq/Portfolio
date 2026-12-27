@@ -13,7 +13,7 @@ import { Kotak, Tabung, useLukisan, W, type V3 } from "./dasar";
 
 export const LANTAI = -3.06;
 const PUTIH = new THREE.Color("#ffffff");
-const TUA = new THREE.Color("#7c8aa5");
+const TUA = new THREE.Color("#7a8bc0");
 
 /** Bidang satu warna dengan bayangan lembut di atasnya. Warnanya persis sama dengan latar halaman. */
 function Bidang({ p, r, u, campur }: { p: V3; r?: V3; u: [number, number]; campur: number }) {
@@ -32,7 +32,7 @@ function Bidang({ p, r, u, campur }: { p: V3; r?: V3; u: [number, number]; campu
       </mesh>
       <mesh position={[0, 0, 0.004]} receiveShadow>
         <planeGeometry args={u} />
-        <shadowMaterial color="#14284b" opacity={0.15} toneMapped={false} />
+        <shadowMaterial color="#13235b" opacity={0.15} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -58,13 +58,13 @@ export function Ruang() {
 
 function Jendela() {
   const luar = useLukisan(720, 900, (c) => {
-    c.fillStyle = "#fdf1d3";
+    c.fillStyle = W.jendela.langit;
     c.fillRect(0, 0, 720, 900);
-    c.fillStyle = "#fbd98f";
+    c.fillStyle = W.jendela.surya;
     c.beginPath();
     c.arc(520, 260, 92, 0, 7);
     c.fill();
-    c.fillStyle = "#9dc6d6";
+    c.fillStyle = W.jendela.gunung;
     c.beginPath();
     c.moveTo(-40, 640);
     c.quadraticCurveTo(170, 520, 262, 300);
@@ -74,7 +74,7 @@ function Jendela() {
     c.lineTo(760, 900);
     c.lineTo(-40, 900);
     c.fill();
-    c.fillStyle = "#6fae8c";
+    c.fillStyle = W.jendela.bukit;
     c.beginPath();
     c.moveTo(-10, 660);
     c.quadraticCurveTo(200, 560, 420, 650);
@@ -82,7 +82,7 @@ function Jendela() {
     c.lineTo(740, 900);
     c.lineTo(-10, 900);
     c.fill();
-    for (const [x, y, s, w] of [[90, 760, 1, "#d9653a"], [330, 800, 1.25, "#c9552c"], [590, 770, 1.05, "#d9653a"]] as const) {
+    for (const [x, y, s, w] of [[90, 760, 1, W.jendela.atap], [330, 800, 1.25, W.jendela.atapTua], [590, 770, 1.05, W.jendela.atap]] as const) {
       c.fillStyle = w;
       c.beginPath();
       c.moveTo(x - 110 * s, y);
@@ -212,7 +212,7 @@ export function Rak() {
   const { l, t } = LUBANG;
   const lebar = l * 3 + 0.12 * 4;
   const tinggi = t * 3 + 0.12 * 4;
-  const warna = ["#b7dbf8", "#ffccc4", "#bde8d6", "#d9d5f8", "#b7dbf8", "#ffccc4", "#ffccc4", "#bde8d6", "#d9d5f8"];
+  const warna = [0, 1, 2, 3, 0, 1, 2, 3, 0].map((i) => W.rak[i]);
   return (
     <group>
       {[0, 1, 2, 3].map((i) => (

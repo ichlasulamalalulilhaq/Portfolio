@@ -37,7 +37,7 @@ export function Hujan({ diam }: { diam: boolean }) {
   const nilai = useMemo(() => hujan.hujan.flat(), []);
   const warna = useMemo(() => {
     // Satu warna dari muda ke tua: makin tua makin banyak hujan.
-    const [a, b, c] = ["#a9c8fb", "#2f62dd", "#14286b"].map((w) => new THREE.Color(w));
+    const [a, b, c] = W.hujan.map((w) => new THREE.Color(w));
     return nilai.map((v) => {
       const t = v / TERBESAR;
       return t < 0.55 ? a.clone().lerp(b, t / 0.55) : b.clone().lerp(c, (t - 0.55) / 0.45);
@@ -156,7 +156,7 @@ export function Lanskap({ diam }: { diam: boolean }) {
     const p = muka.attributes.position;
     const w: number[] = [];
     // Satu warna dari tua (kesalahan kecil) ke muda (kesalahan besar).
-    const [c1, c2, c3] = ["#0b5a52", "#23a58e", "#c9f1e4"].map((h) => new THREE.Color(h));
+    const [c1, c2, c3] = W.lanskap.map((h) => new THREE.Color(h));
     for (let i = 0; i < p.count; i++) {
       const r = rugi((p.getX(i) / L) * 2, (p.getZ(i) / L) * 2);
       p.setY(i, r * T - 0.02);
@@ -232,7 +232,7 @@ export function Lanskap({ diam }: { diam: boolean }) {
           <meshStandardMaterial vertexColors roughness={0.5} />
         </mesh>
         <mesh geometry={sisi} castShadow>
-          <meshStandardMaterial color="#e9f7f2" roughness={0.8} side={THREE.DoubleSide} />
+          <meshStandardMaterial color={W.lanskap[3]} roughness={0.8} side={THREE.DoubleSide} />
         </mesh>
         <lineSegments geometry={garis}>
           <lineBasicMaterial color="#ffffff" transparent opacity={0.6} />
@@ -243,7 +243,7 @@ export function Lanskap({ diam }: { diam: boolean }) {
         </instancedMesh>
         <mesh ref={bola}>
           <sphereGeometry args={[0.085, 32, 22]} />
-          <meshStandardMaterial color={W.pos} roughness={0.25} />
+          <meshStandardMaterial color={W.biru} roughness={0.25} />
         </mesh>
       </group>
     </group>

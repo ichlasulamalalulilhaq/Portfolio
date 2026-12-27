@@ -2,19 +2,19 @@
 
 @theme inline {
   --color-dinding: var(--dinding);
-  --color-langit: #b7dbf8;
-  --color-langit-muda: #eaf4fd;
-  --color-tinta: #14284b;
-  --color-abu: #46536f;
-  --color-garis: #dde3ee;
-  --color-pos: #d63d16;
-  --color-biru: #2f62dd;
+  --color-langit: #abc8ff;
+  --color-langit-muda: #eef3ff;
+  --color-tinta: #13235b;
+  --color-abu: #465078;
+  --color-garis: #dce4f7;
+  --color-pos: #d33f1c;
+  --color-biru: #3557e6;
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
 }
 
 :root {
   /* Diubah oleh components/Gulir.tsx mengikuti bagian yang sedang dilihat */
-  --dinding: #b7dbf8;
+  --dinding: #abc8ff;
   --tirai: 0;
 }
 
@@ -29,8 +29,8 @@ body {
 }
 
 ::selection {
-  background: #ffc043;
-  color: #14284b;
+  background: #ffbd66;
+  color: #13235b;
 }
 
 :focus-visible {

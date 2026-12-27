@@ -1,20 +1,20 @@
 /** Urutan bagian halaman depan. Warna dinding berganti halus mengikuti guliran. */
 export const ADEGAN = [
-  { id: "awal", nama: "Awal", warna: "#b7dbf8" },
-  { id: "data", nama: "Data", warna: "#bde8d6" },
-  { id: "model", nama: "Model", warna: "#ffd6bd" },
-  { id: "riset", nama: "Riset", warna: "#d9d5f8" },
-  { id: "proyek", nama: "Proyek", warna: "#ffdf8c" },
-  { id: "tentang", nama: "Tentang", warna: "#ffccc4" },
-  { id: "kontak", nama: "Kontak", warna: "#b7dbf8" },
+  { id: "awal", nama: "Awal", warna: "#abc8ff" },
+  { id: "data", nama: "Data", warna: "#c3d8ff" },
+  { id: "model", nama: "Model", warna: "#dfe8fd" },
+  { id: "riset", nama: "Riset", warna: "#ffe9dc" },
+  { id: "proyek", nama: "Proyek", warna: "#ffd5c2" },
+  { id: "tentang", nama: "Tentang", warna: "#ffe1d0" },
+  { id: "kontak", nama: "Kontak", warna: "#abc8ff" },
 ] as const;
 
 /** Bidikan kamera dan warna untuk halaman selain halaman depan. */
 export const HALAMAN: Record<string, { henti: number; warna: string }> = {
-  "/projects": { henti: 4, warna: "#ffdf8c" },
-  "/about": { henti: 5, warna: "#ffccc4" },
-  "/gallery": { henti: 7, warna: "#d9d5f8" },
-  "/contact": { henti: 6, warna: "#b7dbf8" },
+  "/projects": { henti: 4, warna: "#ffd5c2" },
+  "/about": { henti: 5, warna: "#ffe1d0" },
+  "/gallery": { henti: 7, warna: "#c3d8ff" },
+  "/contact": { henti: 6, warna: "#abc8ff" },
 };
 
 export const rapikan = (jalur: string) => {
