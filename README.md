@@ -6,6 +6,7 @@ Website pribadi berisi profil, proyek, dan dokumentasi kegiatan.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
@@ -19,7 +20,7 @@ Website pribadi berisi profil, proyek, dan dokumentasi kegiatan.
 
 | Halaman | Isi |
 |---|---|
-| Home | Perkenalan singkat dan tautan sosial |
+| Home | Perkenalan singkat, tautan sosial, dan jaringan 3D interaktif |
 | About | Biografi, keahlian, dan linimasa |
 | Projects | Daftar proyek dengan tautan demo dan kode |
 | Gallery | Dokumentasi Hibah MBKM di Kantor Pos Besar Yogyakarta |
@@ -44,6 +45,7 @@ Buka `http://localhost:3000`.
 |---|---|
 | Nama, bio, keahlian, linimasa, kontak | `data/profile.ts` |
 | Daftar proyek | `data/projects.ts` |
+| Data jaringan 3D | `data/jaringan.json` |
 | Foto galeri | `data/gallery.ts` dan `public/images/gallery/` |
 
 ## Struktur

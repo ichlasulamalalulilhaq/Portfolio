@@ -181,3 +181,9 @@ body {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* Jaringan 3D: geser mendatar memutar, geser vertikal tetap menggulir halaman */
+#jaringan .kanvas-3d,
+#jaringan .kanvas-3d * {
+  touch-action: pan-y !important;
+}

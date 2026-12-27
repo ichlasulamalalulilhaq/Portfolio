@@ -1,108 +1,40 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import Jaringan3D from "./Jaringan3D";
 
-export function Scene3D() {
-  const groupRef = useRef<THREE.Group>(null);
-  const { mouse, viewport } = useThree();
+/** Latar halaman utama: jaringan 3D yang berputar pelan dan mengikuti kursor. */
+export function Scene3D({ diam = false }: { diam?: boolean }) {
+  const grup = useRef<THREE.Group>(null);
+  const kursor = useRef({ x: 0, y: 0 });
+  // Di layar lebar jaringan berada di belakang foto, supaya nama tetap mudah dibaca.
+  const lebar = useThree((s) => s.size.width >= 1024);
+  const pusatX = lebar ? 4.6 : 0;
+  const pusatY = lebar ? 0 : 2.6;
 
-  // Generate random points for the network
-  const particleCount = 200;
-  
-  const { positions, lines } = useMemo(() => {
-    const points: THREE.Vector3[] = [];
-    const positions = new Float32Array(particleCount * 3);
-    
-    // Generate random points in a sphere
-    for (let i = 0; i < particleCount; i++) {
-      const radius = 4 + Math.random() * 4;
-      const theta = Math.random() * 2 * Math.PI;
-      const phi = Math.acos((Math.random() * 2) - 1);
-      
-      const x = radius * Math.sin(phi) * Math.cos(theta);
-      const y = radius * Math.sin(phi) * Math.sin(theta);
-      const z = radius * Math.cos(phi);
-      
-      points.push(new THREE.Vector3(x, y, z));
-      
-      positions[i * 3] = x;
-      positions[i * 3 + 1] = y;
-      positions[i * 3 + 2] = z;
-    }
-
-    // Connect points that are close to each other
-    const linePositions: number[] = [];
-    for (let i = 0; i < particleCount; i++) {
-      for (let j = i + 1; j < particleCount; j++) {
-        const dist = points[i].distanceTo(points[j]);
-        if (dist < 1.8) {
-          linePositions.push(
-            points[i].x, points[i].y, points[i].z,
-            points[j].x, points[j].y, points[j].z
-          );
-        }
-      }
-    }
-
-    return { 
-      positions, 
-      lines: new Float32Array(linePositions) 
+  useEffect(() => {
+    // Latar tidak menerima event, jadi posisi kursor dibaca dari window.
+    const gerak = (e: PointerEvent) => {
+      kursor.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      kursor.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
+    window.addEventListener("pointermove", gerak, { passive: true });
+    return () => window.removeEventListener("pointermove", gerak);
   }, []);
 
-  useFrame((state, delta) => {
-    if (!groupRef.current) return;
-    
-    // Slow continuous rotation
-    groupRef.current.rotation.y += delta * 0.05;
-    groupRef.current.rotation.x += delta * 0.02;
-
-    // Mouse parallax effect (subtle movement based on cursor)
-    const targetX = (mouse.x * viewport.width) / 20;
-    const targetY = (mouse.y * viewport.height) / 20;
-
-    groupRef.current.position.x += (targetX - groupRef.current.position.x) * 0.05;
-    groupRef.current.position.y += (targetY - groupRef.current.position.y) * 0.05;
+  useFrame((_, delta) => {
+    const g = grup.current;
+    if (!g || diam) return;
+    g.rotation.y += Math.min(delta, 0.1) * 0.06;
+    g.rotation.x += (kursor.current.y * 0.25 - g.rotation.x) * 0.04;
+    g.position.x += (pusatX + kursor.current.x * 0.5 - g.position.x) * 0.04;
   });
 
   return (
-    <group ref={groupRef}>
-      {/* Particles (The Dots) */}
-      <points>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={positions.length / 3}
-            args={[positions, 3]}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.05}
-          color="#2c8e8e"
-          transparent
-          opacity={0.8}
-          sizeAttenuation
-        />
-      </points>
-
-      {/* Network Connections (The Lines) */}
-      <lineSegments>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={lines.length / 3}
-            args={[lines, 3]}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial
-          color="#5b4cd4"
-          transparent
-          opacity={0.15}
-          depthWrite={false}
-        />
-      </lineSegments>
+    <group ref={grup} position={[pusatX, pusatY, 0]} scale={lebar ? 1.35 : 0.95}>
+      <Jaringan3D redup={lebar ? 0.7 : 0.45} besar={0.75} diam={diam} />
     </group>
   );
 }

@@ -66,6 +66,9 @@ export default function HeroSection() {
               <Link href="/contact" className="btn-secondary">
                 Get in Touch
               </Link>
+              <a href="#jaringan" className="btn-secondary">
+                Explore in 3D
+              </a>
             </motion.div>
 
             {/* Social links */}
