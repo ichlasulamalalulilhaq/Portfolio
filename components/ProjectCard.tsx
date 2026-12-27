@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import HasilProyek from "@/components/HasilProyek";
 import { asset } from "@/lib/asset";
 
 export default function ProjectCard({ project: p, lebar = false }: { project: Project; lebar?: boolean }) {
@@ -30,6 +31,7 @@ export default function ProjectCard({ project: p, lebar = false }: { project: Pr
           )}
         </p>
         )}
+        {p.hasil && <HasilProyek hasil={p.hasil} />}
       </div>
     </article>
   );

@@ -8,77 +8,50 @@ import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { Font, type FontData } from "three/examples/jsm/loaders/FontLoader.js";
 import huruf from "@/data/huruf.json";
 import { asset } from "@/lib/asset";
-import { Batang, Kotak, Tabung, useLukisan, W, type V3 } from "./dasar";
+import { guliran } from "@/lib/adegan";
+import { Kotak, Tabung, useLukisan, W, type V3 } from "./dasar";
 
 export const LANTAI = -3.06;
-const DINDING = "#bfe1eb";
+const PUTIH = new THREE.Color("#ffffff");
+const TUA = new THREE.Color("#7c8aa5");
 
-/** Ruangan: dinding, lantai tegel kunci, dan jendela ke arah gunung. */
+/** Bidang satu warna dengan bayangan lembut di atasnya. Warnanya persis sama dengan latar halaman. */
+function Bidang({ p, r, u, campur }: { p: V3; r?: V3; u: [number, number]; campur: number }) {
+  const m = useRef<THREE.MeshBasicMaterial>(null);
+  const lama = useRef("");
+  useFrame(() => {
+    if (!m.current || lama.current === guliran.warna) return;
+    lama.current = guliran.warna;
+    m.current.color.set(guliran.warna).lerp(campur > 0 ? PUTIH : TUA, Math.abs(campur));
+  });
+  return (
+    <group position={p} rotation={r}>
+      <mesh>
+        <planeGeometry args={u} />
+        <meshBasicMaterial ref={m} toneMapped={false} />
+      </mesh>
+      <mesh position={[0, 0, 0.004]} receiveShadow>
+        <planeGeometry args={u} />
+        <shadowMaterial color="#14284b" opacity={0.15} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Ruangan: dinding dan lantai polos, lis putih, dan jendela ke arah gunung. */
 export function Ruang() {
-  const tegel = useLukisan(512, 512, (c) => {
-    const ubin = (ox: number, oy: number, genap: boolean) => {
-      c.save();
-      c.translate(ox, oy);
-      c.fillStyle = genap ? "#f3f7f7" : "#e3eef1";
-      c.fillRect(0, 0, 256, 256);
-      c.fillStyle = genap ? "#8cbccb" : "#a9cdd8";
-      for (const [x, y] of [[0, 0], [256, 0], [0, 256], [256, 256]]) {
-        c.beginPath();
-        c.arc(x, y, 74, 0, 7);
-        c.fill();
-      }
-      c.fillStyle = "#f3f7f7";
-      for (const [x, y] of [[0, 0], [256, 0], [0, 256], [256, 256]]) {
-        c.beginPath();
-        c.arc(x, y, 44, 0, 7);
-        c.fill();
-      }
-      c.translate(128, 128);
-      c.fillStyle = genap ? "#efb96a" : "#8cbccb";
-      for (let k = 0; k < 4; k++) {
-        c.rotate(Math.PI / 2);
-        c.beginPath();
-        c.moveTo(0, 0);
-        c.quadraticCurveTo(34, -40, 0, -88);
-        c.quadraticCurveTo(-34, -40, 0, 0);
-        c.fill();
-      }
-      c.restore();
-      c.strokeStyle = "#cfdfe4";
-      c.lineWidth = 3;
-      c.strokeRect(ox, oy, 256, 256);
-    };
-    ubin(0, 0, true);
-    ubin(256, 0, false);
-    ubin(0, 256, false);
-    ubin(256, 256, true);
-  }, [13, 8]);
   return (
     <group>
-      <mesh position={[1, LANTAI, 7]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[32.5, 20]} />
-        <meshStandardMaterial map={tegel} roughness={0.55} />
-      </mesh>
-      <mesh position={[1, 5, -3]} receiveShadow>
-        <planeGeometry args={[44, 17]} />
-        <meshStandardMaterial color={DINDING} roughness={0.95} />
-      </mesh>
-      <mesh position={[-9.6, 5, 7]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
-        <planeGeometry args={[20, 17]} />
-        <meshStandardMaterial color="#d3ebf1" roughness={0.95} />
-      </mesh>
-      <mesh position={[12.6, 5, 7]} rotation={[0, -Math.PI / 2, 0]} receiveShadow>
-        <planeGeometry args={[20, 17]} />
-        <meshStandardMaterial color={DINDING} roughness={0.95} />
-      </mesh>
-      <Kotak u={[22.4, 0.44, 0.14]} p={[1.5, LANTAI + 0.22, -2.94]} w={W.putih} bulat={0.03} />
-      <Kotak u={[0.14, 0.44, 20]} p={[-9.54, LANTAI + 0.22, 7]} w={W.putih} bulat={0.03} />
-      <Kotak u={[0.14, 0.44, 20]} p={[12.54, LANTAI + 0.22, 7]} w={W.putih} bulat={0.03} />
-      <group position={[-7.05, 2.35, -2.98]}>
+      <Bidang p={[1, LANTAI, 12]} r={[-Math.PI / 2, 0, 0]} u={[44, 30]} campur={0.34} />
+      <Bidang p={[1, 7, -3]} u={[44, 21]} campur={0} />
+      <Bidang p={[-10.4, 7, 12]} r={[0, Math.PI / 2, 0]} u={[30, 21]} campur={-0.07} />
+      <Bidang p={[12.8, 7, 12]} r={[0, -Math.PI / 2, 0]} u={[30, 21]} campur={-0.07} />
+      <Kotak u={[23.2, 0.36, 0.12]} p={[1.2, LANTAI + 0.18, -2.94]} w={W.putih} bulat={0.03} />
+      <Kotak u={[0.12, 0.36, 26]} p={[-10.34, LANTAI + 0.18, 10]} w={W.putih} bulat={0.03} />
+      <Kotak u={[0.12, 0.36, 26]} p={[12.74, LANTAI + 0.18, 10]} w={W.putih} bulat={0.03} />
+      <group position={[-7.35, 3.1, -2.98]}>
         <Jendela />
       </group>
-      <Tanaman p={[-7.5, LANTAI, -1.2]} />
-      <Karpet />
     </group>
   );
 }
@@ -135,53 +108,6 @@ function Jendela() {
       <Kotak u={[4.1, 0.2, 0.6]} p={[0, -2.25, 0.24]} w={W.putih} />
       <Kotak u={[0.11, 4.4, 0.14]} p={[0, 0, 0.08]} w={W.putih} bulat={0.02} />
       <Kotak u={[3.5, 0.11, 0.14]} p={[0, 0.4, 0.08]} w={W.putih} bulat={0.02} />
-    </group>
-  );
-}
-
-function Tanaman({ p }: { p: V3 }) {
-  const daun = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo(0, 0);
-    s.bezierCurveTo(0.62, 0.5, 0.62, 1.5, 0, 2.3);
-    s.bezierCurveTo(-0.62, 1.5, -0.62, 0.5, 0, 0);
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.015, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 22 });
-    const a = g.attributes.position;
-    for (let i = 0; i < a.count; i++) a.setZ(i, a.getZ(i) + a.getY(i) ** 2 * 0.2 + Math.abs(a.getX(i)) * 0.42);
-    g.computeVertexNormals();
-    return g;
-  }, []);
-  return (
-    <group position={p}>
-      <Tabung a={0.72} b={0.54} t={1.05} p={[0, 0.53, 0]} w={W.kuning} kasar={0.5} sisi={48} />
-      <Tabung a={0.66} t={0.03} p={[0, 1.05, 0]} w="#6b4a35" kasar={1} />
-      {Array.from({ length: 11 }, (_, i) => {
-        const s = i * 2.399;
-        const miring = 0.28 + (i % 4) * 0.17;
-        const t = 1.0 + ((i * 5) % 4) * 0.32;
-        const arah = new THREE.Vector3(Math.sin(s) * Math.sin(miring), Math.cos(miring), Math.cos(s) * Math.sin(miring)).multiplyScalar(t);
-        return (
-          <group key={i} position={[0, 1.02, 0]}>
-            <Batang a={[0, 0, 0]} b={[arah.x, arah.y, arah.z]} tebal={0.03} w="#5c9a5e" />
-            <mesh geometry={daun} position={arah} rotation={[miring + 0.25, s, 0, "YXZ"]} scale={0.62 + ((i * 3) % 4) * 0.09} castShadow receiveShadow>
-              <meshStandardMaterial color={["#3f9160", "#4ea26c", "#34805a"][i % 3]} roughness={0.6} side={THREE.DoubleSide} />
-            </mesh>
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
-function Karpet() {
-  return (
-    <group position={[1.2, LANTAI, 3.6]}>
-      {[[5.0, W.pos], [4.55, "#fbf3e4"], [3.9, "#f6bd4b"], [3.35, "#fbf3e4"]].map(([r, w], i) => (
-        <mesh key={i} position={[0, 0.012 + i * 0.007, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.52, 1]} receiveShadow>
-          <circleGeometry args={[r as number, 72]} />
-          <meshStandardMaterial color={w as string} roughness={1} />
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -286,7 +212,7 @@ export function Rak() {
   const { l, t } = LUBANG;
   const lebar = l * 3 + 0.12 * 4;
   const tinggi = t * 3 + 0.12 * 4;
-  const warna = ["#f9d58b", "#c9e2c2", "#f7c4aa", "#f7c4aa", "#f9d58b", "#c9e2c2", "#c9e2c2", "#f7c4aa", "#f9d58b"];
+  const warna = ["#b7dbf8", "#ffccc4", "#bde8d6", "#d9d5f8", "#b7dbf8", "#ffccc4", "#ffccc4", "#bde8d6", "#d9d5f8"];
   return (
     <group>
       {[0, 1, 2, 3].map((i) => (

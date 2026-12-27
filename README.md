@@ -18,16 +18,16 @@ Website pribadi berisi profil, proyek, dan dokumentasi kegiatan.
 
 ## Cara kerjanya
 
-Halaman depan adalah satu ruang kerja 3D. Kamera berjalan menyusuri ruangan saat halaman digulir, dan setiap benda bisa dipencet untuk membuka halamannya.
+Halaman depan adalah satu ruang kerja 3D yang bercerita urut: data, model, riset, proyek. Kamera melayang menyusuri ruangan saat halaman digulir, dan warna ruangan berganti di tiap bagian.
 
-| Benda | Membuka |
+| Bagian | Isi |
 |---|---|
-| Laptop dan rak | Proyek |
-| Bingkai foto | Tentang |
-| Kamera dan papan foto | Galeri |
-| Kotak pos | Kontak |
+| Data | Diagram 3D curah hujan Jakarta per bulan, 2020 sampai 2024, bisa disaring per tahun |
+| Model | Simulasi gradient descent yang laju belajarnya bisa diubah |
+| Riset | Peta jaringan sitasi paper AI |
+| Proyek | Rak berisi satu benda untuk tiap proyek |
 
-Rak berisi satu benda untuk tiap proyek. Jam dinding menunjukkan waktu Indonesia bagian barat. Semua benda dimodelkan dengan kode Three.js, tanpa file model dari luar. Browser tanpa WebGL mendapat gambar diam.
+Benda-bendanya bisa dipencet untuk membuka halaman. Semua dimodelkan dengan kode Three.js, tanpa file model dari luar. Browser tanpa WebGL mendapat gambar diam.
 
 ## Menjalankan
 
@@ -49,6 +49,7 @@ Buka `http://localhost:3000`.
 | Nama, bio, keahlian, perjalanan, kontak | `data/profile.ts` |
 | Daftar proyek (`tampil: true` untuk memunculkan) | `data/projects.ts` |
 | Foto galeri | `data/gallery.ts` dan `public/images/gallery/` |
+| Urutan bagian dan warna ruangan | `lib/adegan.ts` |
 | Benda dan kamera 3D | `components/meja/` |
 
 ## Deployment

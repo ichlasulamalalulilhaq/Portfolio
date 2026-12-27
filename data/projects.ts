@@ -7,6 +7,16 @@
  * Projects page and featured ones on the Home page.
  */
 
+/** Hasil asli proyek, ditampilkan sebagai diagram batang kecil. */
+export interface Hasil {
+  judul: string;
+  baris: [string, number][];
+  persen?: boolean;
+  desimal?: number;
+  /** Panjang batang dihitung terhadap 1, bukan terhadap nilai terbesar. */
+  penuh?: boolean;
+}
+
 export interface Project {
   /** Unique identifier */
   id: string;
@@ -26,6 +36,7 @@ export interface Project {
   gambar?: string;
   /** Dikerjakan bersama tim. */
   tim?: boolean;
+  hasil?: Hasil;
   /** Tampilkan di situs. Ubah ke true bila proyek siap ditampilkan. */
   tampil: boolean;
 }
@@ -42,6 +53,12 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ichlasulamalalulilhaq/paper-artificial-intelligence-paling-berpengaruh-lintas-bidang-akademik",
     featured: true,
     gambar: "/images/proyek/paper.webp",
+    hasil: {
+      judul: "Bidang yang paling banyak mengutip paper AI",
+      baris: [["Computer Science", 0.472], ["Engineering", 0.263]],
+      persen: true,
+      penuh: true,
+    },
     tampil: true,
   },
   {
@@ -54,6 +71,10 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ichlasulamalalulilhaq/SPK",
     featured: true,
     gambar: "/images/proyek/spk.webp",
+    hasil: {
+      judul: "Bobot tiap kriteria menurut tiga responden (AHP)",
+      baris: [["Kebutuhan sosial", 0.2887], ["Risiko gagal bayar", 0.2842], ["Kapasitas angsur", 0.1666], ["Dampak produktif", 0.1025], ["Riwayat kredit", 0.1012], ["Nilai pengajuan", 0.0568]],
+    },
     tampil: true,
   },
   {
@@ -66,6 +87,11 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ichlasulamalalulilhaq/tomato-disease-detection-yolov8",
     featured: true,
     gambar: "/images/proyek/tomat.webp",
+    hasil: {
+      judul: "Ketepatan deteksi tiap gangguan (AP50)",
+      baris: [["Anthracnose", 0.994], ["Tomato Cracking", 0.85], ["Fruitworm Bore", 0.814], ["Botrytis", 0.673], ["Bacterial Spot", 0.619]],
+      penuh: true,
+    },
     tampil: true,
   },
   {
@@ -101,6 +127,12 @@ export const projects: Project[] = [
     tech: ["Python", "XGBoost", "Scikit-learn", "Microsoft Azure"],
     featured: false,
     gambar: "/images/proyek/cuaca.webp",
+    hasil: {
+      judul: "Akurasi validasi tiap model",
+      baris: [["XGBoost", 0.9233], ["Random Forest", 0.92], ["Logistic Regression", 0.8522]],
+      persen: true,
+      penuh: true,
+    },
     tampil: true,
   },
   {

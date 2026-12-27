@@ -319,7 +319,7 @@ export function Kucing({ diam }: { diam: boolean }) {
     ekor.current.rotation.y = Math.sin(t * (l > 0.02 ? 9 : 0.8)) * 0.1;
   });
   const garis = (x: number, y: number, z: number, r: V3, s: number) => (
-    <mesh position={[x, y, z]} rotation={r}>
+    <mesh key={x} position={[x, y, z]} rotation={r}>
       <torusGeometry args={[s, 0.028, 8, 28, Math.PI * 0.72]} />
       <meshStandardMaterial color="#c86e24" roughness={0.9} />
     </mesh>
@@ -333,7 +333,7 @@ export function Kucing({ diam }: { diam: boolean }) {
     >
       <mesh position={[0, 0.2, 0]} scale={[1, 0.24, 1]} castShadow receiveShadow>
         <sphereGeometry args={[1.12, 48, 28]} />
-        <meshStandardMaterial color={W.biru} roughness={0.95} />
+        <meshStandardMaterial color="#8fb4f3" roughness={0.95} />
       </mesh>
       <group ref={badan} position={[0, 0.42, 0]}>
         <mesh position={[0, 0.34, 0]} scale={[0.82, 0.44, 0.56]} castShadow receiveShadow>

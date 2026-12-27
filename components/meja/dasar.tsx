@@ -1,20 +1,24 @@
 "use client";
 
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export const W = {
-  langit: "#c6e6ef",
-  tinta: "#12344d",
-  pos: "#e4571b",
-  daun: "#3f9160",
-  kayu: "#e6bd8c",
-  kuning: "#f6bd4b",
-  tomat: "#e0402c",
-  putih: "#fbfcfc",
-  biru: "#3a86a8",
+  langit: "#b7dbf8",
+  tinta: "#14284b",
+  pos: "#f2542d",
+  daun: "#1f9d78",
+  kayu: "#f2c795",
+  kuning: "#ffc043",
+  tomat: "#e5382a",
+  putih: "#fdfdfd",
+  biru: "#2f62dd",
 };
+
+/** Peta bayangan hanya dihitung ulang selama `sisa` frame, supaya ringan. */
+export const bayangan = { sisa: 30 };
 
 export type V3 = [number, number, number];
 
@@ -73,4 +77,63 @@ export function useLukisan(lebar: number, tinggi: number, lukis: (c: CanvasRende
     // Lukisan bersifat tetap, cukup dibuat sekali.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+}
+
+/**
+ * Menggabungkan semua mesh polos di dalamnya menjadi beberapa mesh saja, supaya kartu grafis tidak kewalahan.
+ * Mesh bertekstur, transparan, atau yang bergerak sendiri dibiarkan.
+ */
+export function Gabung({ children }: { children: React.ReactNode }) {
+  const g = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    const akar = g.current;
+    if (!akar) return;
+    akar.updateWorldMatrix(true, true);
+    const balik = akar.matrixWorld.clone().invert();
+    const wadah = new Map<string, { m: THREE.MeshStandardMaterial; g: THREE.BufferGeometry[] }>();
+    const asal: THREE.Mesh[] = [];
+    akar.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      if (!mesh.isMesh || (o as THREE.InstancedMesh).isInstancedMesh || !m?.isMeshStandardMaterial) return;
+      if (m.map || m.transparent || m.vertexColors || m.emissive.getHex() || (m as THREE.MeshPhysicalMaterial).clearcoat) return;
+      const kunci = [m.roughness.toFixed(1), m.metalness.toFixed(1), m.side, m.flatShading].join();
+      const asli = mesh.geometry;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", asli.attributes.position.clone());
+      geo.setAttribute("normal", asli.attributes.normal.clone());
+      const n = asli.attributes.position.count;
+      geo.setIndex(asli.index ? asli.index.clone() : Array.from({ length: n }, (_, i) => i));
+      if (geo.index!.array instanceof Uint16Array) geo.setIndex(Array.from(geo.index!.array));
+      geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(balik, mesh.matrixWorld));
+      const w = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) m.color.toArray(w, i * 3);
+      geo.setAttribute("color", new THREE.BufferAttribute(w, 3));
+      if (!wadah.has(kunci)) wadah.set(kunci, { m, g: [] });
+      wadah.get(kunci)!.g.push(geo);
+      asal.push(mesh);
+    });
+    const hasil: THREE.Mesh[] = [];
+    wadah.forEach(({ m, g: daftar }) => {
+      const geo = mergeGeometries(daftar);
+      daftar.forEach((x) => x.dispose());
+      if (!geo) return;
+      const satu = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: m.roughness, metalness: m.metalness, side: m.side, flatShading: m.flatShading }));
+      satu.castShadow = satu.receiveShadow = true;
+      satu.raycast = () => {};
+      hasil.push(satu);
+    });
+    asal.forEach((m) => (m.visible = false));
+    if (hasil.length) akar.add(...hasil);
+    bayangan.sisa = 30;
+    return () => {
+      asal.forEach((m) => (m.visible = true));
+      hasil.forEach((m) => {
+        akar.remove(m);
+        m.geometry.dispose();
+        (m.material as THREE.Material).dispose();
+      });
+    };
+  }, []);
+  return <group ref={g}>{children}</group>;
 }

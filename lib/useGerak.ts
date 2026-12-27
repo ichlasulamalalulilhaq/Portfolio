@@ -35,6 +35,23 @@ export function useLayarKe(): number {
   );
 }
 
+/** Bagian halaman depan yang sedang dilihat (dibulatkan). */
+export function useAdeganKe(): number {
+  return useSyncExternalStore(
+    langgananGulir,
+    () => {
+      const b = document.querySelectorAll<HTMLElement>("[data-adegan]");
+      const y = window.scrollY + window.innerHeight / 2;
+      let n = 0;
+      b.forEach((e, i) => {
+        if (e.offsetTop <= y) n = i;
+      });
+      return n;
+    },
+    () => 0,
+  );
+}
+
 let adaWebGL: boolean | undefined;
 
 /** true bila browser ini mampu menampilkan 3D (WebGL). */
