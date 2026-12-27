@@ -13,11 +13,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Iclasul Amal Al Ulil Haq — Developer & Creative Thinker",
-    template: "%s | Iclasul Amal",
+    default: "Ichlasul Amal Al Ulil Haq — Developer & Creative Thinker",
+    template: "%s | Ichlasul Amal",
   },
   description:
-    "Personal website & portfolio of Iclasul Amal Al Ulil Haq. Developer, creative thinker, and technology enthusiast building beautiful digital experiences.",
+    "Personal website & portfolio of Ichlasul Amal Al Ulil Haq. Developer, creative thinker, and technology enthusiast building beautiful digital experiences.",
   keywords: ["developer", "portfolio", "web development", "personal website"],
 };
 

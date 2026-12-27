@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import AnimatedSection from "@/components/AnimatedSection";
 import SkillCard from "@/components/SkillCard";
 import SocialLinks from "@/components/SocialLinks";
@@ -31,7 +32,7 @@ export default function AboutPage() {
                   }}
                 >
                   <Image
-                    src={profile.avatar}
+                    src={asset(profile.avatar)}
                     alt={profile.fullName}
                     fill
                     className="object-contain object-bottom drop-shadow-[0_0_30px_rgba(91,76,212,0.4)]"

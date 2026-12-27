@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import AnimatedSection from "@/components/AnimatedSection";
 import { galleryImages } from "@/data/gallery";
 
@@ -39,7 +40,7 @@ export default function GalleryPage() {
                   className="relative break-inside-avoid rounded-2xl overflow-hidden group border border-white/10 shadow-lg bg-white/5 backdrop-blur-sm"
                 >
                   <Image
-                    src={src}
+                    src={asset(src)}
                     alt={`MBKM Kantor Pos Yogyakarta - Image ${index + 1}`}
                     width={800}
                     height={800}

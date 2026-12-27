@@ -9,10 +9,10 @@
 
 export const profile = {
   /** Your display name */
-  name: "Iclasul Amal Ichlasul Amal Al Ulil Haq",
+  name: "Ichlasul Amal Al Ulil Haq",
 
   /** Your full name (used in meta tags & heading) */
-  fullName: "Iclasul Amal Al Ulil Haq",
+  fullName: "Ichlasul Amal Al Ulil Haq",
 
   /** Your title/role */
   title: "Data Science Undergraduate",

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { profile } from "@/data/profile";
 import SocialLinks from "./SocialLinks";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -97,7 +98,7 @@ export default function HeroSection() {
                 }}
               >
                 <Image
-                  src={profile.avatar}
+                  src={asset(profile.avatar)}
                   alt={profile.fullName}
                   fill
                   className="object-contain object-bottom drop-shadow-[0_0_40px_rgba(91,76,212,0.4)]"
