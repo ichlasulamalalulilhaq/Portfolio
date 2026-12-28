@@ -331,7 +331,7 @@ export function Kucing({ diam }: { diam: boolean }) {
         if (e.delta < 8) lompat.current = 0;
       }}
     >
-      <mesh position={[0, 0.2, 0]} scale={[1, 0.24, 1]} castShadow receiveShadow>
+      <mesh userData={{ id: "statis" }} position={[0, 0.2, 0]} scale={[1, 0.24, 1]} castShadow receiveShadow>
         <sphereGeometry args={[1.12, 48, 28]} />
         <meshStandardMaterial color={W.bantal} roughness={0.95} />
       </mesh>

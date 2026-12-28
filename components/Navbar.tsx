@@ -18,7 +18,7 @@ export default function Navbar() {
   const buka = bukaDi === jalur;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-dinding">
+    <header data-buka={buka || undefined} className="kepala fixed inset-x-0 top-0 z-50">
       <nav aria-label="Utama" className="mx-auto max-w-[1240px] px-5 sm:px-8 h-[68px] flex items-center justify-between">
         <Link href="/" className="font-bold text-lg tracking-tight">
           Ichlasul Amal

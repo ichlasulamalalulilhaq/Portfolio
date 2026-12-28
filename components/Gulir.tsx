@@ -35,7 +35,11 @@ export default function Gulir() {
     lenis.current?.resize();
     lenis.current?.scrollTo(window.scrollY, { immediate: true, force: true });
 
+    // Kepala halaman berlatar putih begitu lembar isi lewat di bawahnya.
+    const kepala = () => akar.toggleAttribute("data-lembar", jalur !== "/" && window.scrollY > window.innerHeight * 0.62 - 90);
+    kepala();
     if (jalur !== "/") {
+      window.addEventListener("scroll", kepala, { passive: true });
       const awal = guliran.warna;
       const tuju = HALAMAN[jalur].warna;
       akar.style.setProperty("--tirai", "0");
@@ -47,7 +51,10 @@ export default function Gulir() {
         if (k < 1) id = requestAnimationFrame(f);
       };
       id = requestAnimationFrame(f);
-      return () => cancelAnimationFrame(id);
+      return () => {
+        cancelAnimationFrame(id);
+        window.removeEventListener("scroll", kepala);
+      };
     }
 
     const bagian = [...document.querySelectorAll<HTMLElement>("[data-adegan]")];

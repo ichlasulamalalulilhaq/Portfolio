@@ -27,7 +27,11 @@ Halaman depan adalah satu ruang kerja 3D yang bercerita urut: data, model, riset
 | Riset | Peta jaringan sitasi paper AI |
 | Proyek | Rak berisi satu benda untuk tiap proyek |
 
-Benda-bendanya bisa dipencet untuk membuka halaman. Semua dimodelkan dengan kode Three.js, tanpa file model dari luar. Browser tanpa WebGL mendapat gambar diam.
+Benda-bendanya bisa dipencet untuk membuka halaman. Semua benda dimodelkan sendiri dengan kode, tanpa file model dari luar. Browser tanpa WebGL mendapat gambar diam.
+
+### Cahaya
+
+Cahaya dan bayangan ruangan dihitung lebih dulu dengan Blender Cycles, lalu disimpan sebagai peta cahaya di `public/3d`. Di browser, ruangan tinggal ditempeli peta itu, jadi terlihat halus tetapi tetap ringan. Kode modelnya ada di `studio/`, dan cara menghitung ulang cahayanya ada di [studio/README.md](studio/README.md).
 
 ## Menjalankan
 
@@ -50,7 +54,8 @@ Buka `http://localhost:3000`.
 | Daftar proyek (`tampil: true` untuk memunculkan) | `data/projects.ts` |
 | Foto galeri | `data/gallery.ts` dan `public/images/gallery/` |
 | Urutan bagian dan warna ruangan | `lib/adegan.ts` |
-| Benda dan kamera 3D | `components/meja/` |
+| Kamera, bahan, dan benda bergerak | `components/meja/` |
+| Model benda dan pembuatan cahaya | `studio/` |
 
 ## Deployment
 

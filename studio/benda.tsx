@@ -151,8 +151,9 @@ export function Kamera() {
         <Tabung a={0.12} t={0.08} p={[-0.44, 0.83, 0]} w="#b9c6cd" logam={0.5} kasar={0.3} />
         <Tabung a={0.3} t={0.2} p={[0, 0.38, 0.28]} r={[Math.PI / 2, 0, 0]} w="#dfe6ea" logam={0.4} kasar={0.3} />
         <Tabung a={0.26} t={0.2} p={[0, 0.38, 0.4]} r={[Math.PI / 2, 0, 0]} w={W.tinta} />
-        <mesh position={[0, 0.38, 0.42]} scale={[1, 1, 0.42]}>
-          <sphereGeometry args={[0.2, 32, 20]} />
+        <Tabung a={0.215} t={0.02} p={[0, 0.38, 0.5]} r={[Math.PI / 2, 0, 0]} w="#0b1230" kasar={0.3} />
+        <mesh position={[0, 0.38, 0.48]} scale={[1, 1, 0.45]}>
+          <sphereGeometry args={[0.18, 40, 24]} />
           <meshPhysicalMaterial color="#1f5f80" roughness={0.05} metalness={0.2} clearcoat={1} />
         </mesh>
         <Kotak u={[0.2, 0.1, 0.02]} p={[0.46, 0.68, 0.218]} w={W.kuning} bulat={0.02} />

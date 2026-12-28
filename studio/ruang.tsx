@@ -117,7 +117,7 @@ export function PapanNama() {
   const baris = useMemo(() => {
     const font = new Font(huruf as unknown as FontData);
     return ["Ichlasul Amal", "Al Ulil Haq"].map((t) => {
-      const g = new TextGeometry(t, { font, size: 1.32, depth: 0.26, curveSegments: 10, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.03, bevelSegments: 3 });
+      const g = new TextGeometry(t, { font, size: 1.32, depth: 0.14, curveSegments: 10, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.03, bevelSegments: 3 });
       g.computeBoundingBox();
       return g;
     });
@@ -126,7 +126,7 @@ export function PapanNama() {
     <group position={[-4.25, 4.75, -2.95]}>
       {baris.map((g, i) => (
         <mesh key={i} geometry={g} position={[0, -i * 1.55, 0]} castShadow receiveShadow>
-          <meshStandardMaterial color={i ? W.pos : W.tinta} roughness={0.45} />
+          <meshStandardMaterial color={W.tinta} roughness={0.45} />
         </mesh>
       ))}
     </group>
@@ -192,13 +192,13 @@ export function Jam() {
         const u = i % 3 ? 0.08 : 0.16;
         return <Kotak key={i} u={[0.045, u, 0.02]} p={[Math.sin(a) * (0.79 - u / 2), Math.cos(a) * (0.79 - u / 2), 0.12]} r={[0, 0, -a]} w={W.tinta} bulat={0.008} />;
       })}
-      <group ref={jam} position={[0, 0, 0.13]}>
+      <group ref={jam} userData={{ id: "-" }} position={[0, 0, 0.13]}>
         <Kotak u={[0.07, 0.48, 0.02]} p={[0, 0.2, 0]} w={W.tinta} bulat={0.008} />
       </group>
-      <group ref={menit} position={[0, 0, 0.15]}>
+      <group ref={menit} userData={{ id: "-" }} position={[0, 0, 0.15]}>
         <Kotak u={[0.05, 0.7, 0.02]} p={[0, 0.3, 0]} w={W.tinta} bulat={0.008} />
       </group>
-      <group ref={detik} position={[0, 0, 0.17]}>
+      <group ref={detik} userData={{ id: "-" }} position={[0, 0, 0.17]}>
         <Kotak u={[0.02, 0.8, 0.012]} p={[0, 0.28, 0]} w={W.pos} bulat={0.004} />
       </group>
     </group>
@@ -216,10 +216,10 @@ export function Rak() {
   return (
     <group>
       {[0, 1, 2, 3].map((i) => (
-        <Kotak key={`t${i}`} u={[0.12, tinggi, 1.5]} p={[-lebar / 2 + 0.06 + i * (l + 0.12), tinggi / 2, 0]} w={W.putih} bulat={0.02} />
+        <Kotak key={`t${i}`} u={[0.12, tinggi - 0.02, 1.5]} p={[-lebar / 2 + 0.06 + i * (l + 0.12), tinggi / 2, 0]} w={W.putih} bulat={0.02} />
       ))}
       {[0, 1, 2, 3].map((i) => (
-        <Kotak key={`d${i}`} u={[lebar, 0.12, 1.5]} p={[0, 0.06 + i * (t + 0.12), 0]} w={W.putih} bulat={0.02} />
+        <Kotak key={`d${i}`} u={[lebar - 0.03, 0.12, 1.47]} p={[0, 0.06 + i * (t + 0.12), 0]} w={W.putih} bulat={0.02} />
       ))}
       {warna.map((w, i) => (
         <mesh key={i} position={[((i % 3) - 1) * (l + 0.12), 0.12 + t / 2 + (2 - Math.floor(i / 3)) * (t + 0.12), -0.7]} receiveShadow>

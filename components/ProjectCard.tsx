@@ -3,12 +3,12 @@ import type { Project } from "@/data/projects";
 import HasilProyek from "@/components/HasilProyek";
 import { asset } from "@/lib/asset";
 
-export default function ProjectCard({ project: p, lebar = false }: { project: Project; lebar?: boolean }) {
+export default function ProjectCard({ project: p, lebar = false, balik = false }: { project: Project; lebar?: boolean; balik?: boolean }) {
   const luar = { target: "_blank", rel: "noopener noreferrer" };
   return (
-    <article id={p.id} className={`scroll-mt-24 ${lebar ? "lg:col-span-2 lg:grid lg:grid-cols-[1.55fr_1fr] lg:gap-12 lg:items-center" : ""}`}>
+    <article id={p.id} className={`kartu scroll-mt-28 ${lebar ? `lg:col-span-2 lg:grid lg:gap-16 lg:items-center ${balik ? "lg:grid-cols-[1fr_1.45fr]" : "lg:grid-cols-[1.45fr_1fr]"}` : ""}`}>
       {p.gambar && (
-        <div className="overflow-hidden rounded-xl bg-langit">
+        <div className={`overflow-hidden rounded-2xl bg-langit ${balik ? "lg:order-2" : ""}`}>
           <Image src={asset(p.gambar)} alt="" width={1200} height={750} className="w-full h-auto" />
         </div>
       )}

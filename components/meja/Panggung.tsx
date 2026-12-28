@@ -28,17 +28,18 @@ export default function Panggung() {
   const perluGambar = !webgl || !siap;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[68px] overflow-hidden bg-dinding">
+    <div className="fixed inset-0 overflow-hidden bg-dinding">
       {perluGambar &&
         Array.from({ length: ADEGAN.length + 1 }, (_, i) => i)
           .filter((i) => i === n || (klien && !webgl && depan && Math.abs(i - n) === 1))
           .map((i) => (
             <picture key={i} className={`absolute inset-0 transition-opacity duration-700 ${i === n ? "opacity-100" : "opacity-0"}`}>
               <source media="(max-width: 899px)" srcSet={asset(`/images/adegan/tegak-${i}.webp`)} />
-              <img src={asset(`/images/adegan/lebar-${i}.webp`)} alt="" className={`w-full object-cover ${depan ? "h-full" : "h-[calc(62svh-68px)]"}`} />
+              <img src={asset(`/images/adegan/lebar-${i}.webp`)} alt="" className={`w-full object-cover ${depan ? "h-full" : "h-[66svh]"}`} />
             </picture>
           ))}
       {klien && webgl && <Dunia jalur={jalur} pergi={(ke) => router.push(ke)} aktif={depan || layar < 1} diam={diam} siap={siap} lapor={() => setSiap(true)} />}
+      <div className="tirai-atas" style={depan ? undefined : { opacity: 1 }} />
       {depan && (
         <>
           <div className="tirai-samping" />
